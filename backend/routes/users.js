@@ -1,9 +1,3 @@
-// Rotas de Usuários
-// GET /api/users           -> Lista todos os usuários
-// GET /api/users/:id       -> Busca usuário por ID
-// POST /api/users          -> Cria novo usuário (name, password, type)
-// PUT /api/users/:id       -> Atualiza usuário por ID
-// DELETE /api/users/:id    -> Remove usuário por ID
 const express = require('express');
 const router = express.Router();
 let users = require('../data/users_data');

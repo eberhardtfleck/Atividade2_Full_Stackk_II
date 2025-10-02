@@ -1,15 +1,8 @@
-// Rotas de Produtos
-// GET /api/products           -> Lista todos os produtos ou pesquisa por nome (?name=)
-// GET /api/products/:id       -> Busca produto por ID
-// POST /api/products          -> Cria novo produto (name, price, quantity)
-// PUT /api/products/:id       -> Atualiza produto por ID
-// DELETE /api/products/:id    -> Remove produto por ID
 const express = require('express');
 const router = express.Router();
 const data = require('../data/products_data');
 let products = data.products;
 
-// mostra todos os produtos ou pesquisar por nome
 router.get('/', (req, res) => {
   const { name } = req.query;
 

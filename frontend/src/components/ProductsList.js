@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 
 function ProductsList() {
   const [products, setProducts] = useState([]);
-  const [newProduct, setNewProduct] = useState({ name: "", price: "", quantity: "" });
   const [editingProduct, setEditingProduct] = useState(null);
 
   useEffect(() => {
@@ -14,16 +13,6 @@ function ProductsList() {
   const fetchProducts = () => {
     api.get("/products")
       .then(res => setProducts(res.data))
-      .catch(err => console.error(err));
-  };
-
-  const handleAddProduct = (e) => {
-    e.preventDefault();
-    api.post("/products", newProduct)
-      .then(() => {
-        fetchProducts();
-        setNewProduct({ name: "", price: "", quantity: "" });
-      })
       .catch(err => console.error(err));
   };
 
@@ -46,35 +35,18 @@ function ProductsList() {
   return (
     <div>
       <h1>Lista de Produtos</h1>
-      <form onSubmit={handleAddProduct}>
-        <input
-          type="text"
-          placeholder="Nome"
-          value={newProduct.name}
-          onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
-        />
-        <input
-          type="number"
-          placeholder="Preço"
-          value={newProduct.price}
-          onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
-        />
-        <input
-          type="number"
-          placeholder="Quantidade"
-          value={newProduct.quantity}
-          onChange={(e) => setNewProduct({ ...newProduct, quantity: e.target.value })}
-        />
-        <button type="submit">Adicionar Produto</button>
-      </form>
-
+      <button>
+        <Link to="/products/add">Adicionar Produto</Link>
+      </button>
       <ul className="products-list">
         {products.map(product => (
           <li key={product.id}>
             <Link to={`/products/${product.id}`}>{product.name}</Link> - Preço: R$ {product.price} - Estoque: {product.quantity}
             <div>
               <button onClick={() => handleDeleteProduct(product.id)}>Remover</button>
-              <button onClick={() => setEditingProduct(product)}>Editar</button>
+              <button>
+                <Link to={`/products/edit/${product.id}`}>Editar</Link>
+              </button>
             </div>
           </li>
         ))}
